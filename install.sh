@@ -14,12 +14,12 @@ Actions
 
 Paths
   --gaproot <path>                 Set GAP root path (default is ../..)
-  --nauty <path>                   Path to nauty (default is nauty27r1)
+  --nauty <path>                   Path to nauty (default is nauty2_9_3)
 
 Notes
-* Please note that NautyTracesInterface needs a patched version of Nauty.
-  If you use a different version of Nauty as the one that comes with
-  NautyTracesInterface, make sure you have compiled all object files with -fPIC.
+* The kernel extension links nauty.a, which must be position-independent.
+  This script configures nauty with --enable-pic, which needs nauty 2.8.8
+  or later.
 
 EOF
     exit 0
@@ -31,7 +31,7 @@ error() {
 }
 
 CURRENT_DIR=${PWD}
-NAUTY_PATH=${PWD}/nauty27r1
+NAUTY_PATH=${PWD}/nauty2_9_3
 GAPROOT=../..
 
 while [ x"$1" != x ]; do
@@ -47,8 +47,8 @@ while [ x"$1" != x ]; do
 done
 
 cd $NAUTY_PATH
-./configure
-# Only nauty.a is linked; some of nauty's tools do not compile as C23.
+./configure --enable-pic --disable-shared
+# Only nauty.a is linked.
 make nauty.a
 
 cd $CURRENT_DIR

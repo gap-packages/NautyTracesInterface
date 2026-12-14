@@ -2,6 +2,10 @@ This file describes changes in the NautyTracesInterface package.
 
 ## Unreleased
 
+- Update the bundled nauty to 2.9.3. It compiles as C23, the default of
+  GCC 15. Since nauty 2.8.9, `densenauty` treats undirected graphs with loops
+  as digraphs, which nauty requires for correct results; canonical forms of
+  such graphs may therefore change.
 - Require the `digraphs` package, and fix warnings when loading it together
   with this package (#54)
 - Revise the manual, and fix a broken reference in it (#53)
