@@ -48,7 +48,8 @@ done
 
 cd $NAUTY_PATH
 ./configure
-make
+# Only nauty.a is linked; some of nauty's tools do not compile as C23.
+make nauty.a
 
 cd $CURRENT_DIR
 ./autogen.sh
