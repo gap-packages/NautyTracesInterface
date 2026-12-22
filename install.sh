@@ -18,7 +18,7 @@ Paths
 
 Notes
 * Please note that NautyTracesInterface needs a patched version of Nauty.
-  If you use a different version of Nauty as the one that comes with
+  If you use a different version of Nauty than the one that comes with
   NautyTracesInterface, make sure you have compiled all object files with -fPIC.
 
 EOF
