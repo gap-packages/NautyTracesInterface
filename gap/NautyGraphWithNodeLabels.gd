@@ -19,7 +19,7 @@
 #! nodes is not equal to a set <M>\{1,\ldots, n\}</M> for some positive
 #! integer <M>n</M>. For example, consider the (di) graph on the nodes
 #! <M>N=\{2,4,6\}</M>  with edges <M>[ [2,4], [4,6], [2,6] ]</M>. To work with
-#! this graph in nauty and traces directly, it is considerted to be a graph
+#! this graph in nauty and traces directly, it is considered to be a graph
 #! with nodes <M>\{1, \ldots, 6\}</M>. However, using <A>node labels</A> we
 #! can view this as a graph on three nodes, namely <M>1,2,3</M> and attach
 #! a label to each of these nodes. The labels are recorded in a list
@@ -64,7 +64,7 @@ DeclareAttribute( "NodeLabeling", IsNautyGraphWithNodeLabels );
 #! <A>labels[i] = j</A>  means that the  <M>i</M>-th node has label  <M>j</M>,
 #! where <M>j\in N.</M> Thus <A>labels</A>  is a bijection from
 #! <M> \{1, \ldots, |N| \}</M> to <M>N</M>.
-#!  Suppose <A>graph</A> has benn constructed with
+#!  Suppose <A>graph</A> has been constructed with
 #!  <K>NautyDiGraphWithNodeLabels(edges, labels)</K>. 
 #! The underlying nauty graph <M>\Gamma</M> on  the nodes
 #! <M>\{1,\ldots, nr\}</M>, is defined such
@@ -110,7 +110,7 @@ DeclareAttribute( "UnderlyingNautyGraph", IsNautyGraphWithNodeLabels );
 #! Arguments:
 #!  * <A>edges</A>: dense list of edges, encoded as pairs of positive integers.
 #!    Let <M>N</M> denote the set of all (not necessarily consecutive) positive
-#!     integers occuring in the
+#!     integers occurring in the
 #!    entries of <A>edges</A>. 
 #! * <A>labels</A>: dense list of positive integers which is a map
 #!   <M>label</M> from  <M>[1\ldots |N|]</M> to <M>M</M>.
@@ -157,7 +157,7 @@ DeclareOperation( "NautyColoredDiGraphWithNodeLabels", [ IsList, IsList, IsList 
 
 #! @BeginGroup
 #! @Description
-#! Returns the list of node labels for a  nauty (di)graph with node labels or fail else.
+#! Returns the list of node labels for a  nauty (di)graph with node labels or fail otherwise.
 #! 
 #! Nauty graphs with node labels are useful, for example, if we are given a graph on a set
 #! of nodes <M>N</M>  which is not equal to the set
