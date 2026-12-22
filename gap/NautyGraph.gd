@@ -29,7 +29,7 @@ DeclareCategory( "IsNautyGraphWithNodeLabels",
 #! whose edges are given by the list <A>edges</A>. The list
 #! <A>edges</A> is  a list whose entries are lists of length 2, consisting of
 #! the two (possibly equal) vertices of the edges. If two edges are either
-#! equal or one is the reversed of the other, the graph created will still
+#! equal or one is the reverse of the other, the graph created will still
 #! only have a single undirected edge. The graph created is on
 #! the vertices  <A>1, .., nr, </A> where <A>nr</A> is the maximal entry
 #! occurring in one of the edges. If the function is called with a second
@@ -147,7 +147,7 @@ DeclareOperation( "NautyColoredDiGraph", [ IsList, IsList ] );
 #! are specified in  the argument <A>edgeclasses</A> as follows.
 #! <A>edgeclasses</A> is a list of lists <M>L_i</M>, where each list
 #! <M>L_i</M> is a list of edges, that is <M>L_i</M> is a list 
-#! a list whose entries are lists of length 2, consisting of
+#! whose entries are lists of length 2, consisting of
 #! the two (possibly equal) vertices of the edges. If two edges are
 #! equal or reversed to each other the graph created will still
 #! only have a single undirected edge. The graph created is on
@@ -196,8 +196,7 @@ DeclareGlobalFunction( "CALL_NAUTY_ON_EDGE_COLORED_GRAPH" );
 #! to edges of <A>graph</A>, that is  <M>e=[i,j]</M> is an edge of
 #! <A>graph</A> if and only if <M>e=[i^\phi,j^\phi]</M> or, in the
 #! undirected case, 
-#! <M>e=[j^\phi,i^\phi]</M> is an edge of  <A>graph</A>. If
-#! The <A>automorphism group</A> of <A>graph</A> is returned as a
+#! <M>e=[j^\phi,i^\phi]</M> is an edge of  <A>graph</A>. The <A>automorphism group</A> of <A>graph</A> is returned as a
 #! permutation group acting on the set <M>N</M>.
 #!
 #! @BeginExampleSession
@@ -279,9 +278,9 @@ DeclareAttribute( "VertexColoursOfNautyGraph", IsNautyGraph);
 #! Given a  nauty graph <A>graph</A>, this function returns a graph
 #! <A>cangraph</A> which lies in the same orbit as <A>graph</A> under the
 #! automorphism group of <A>graph</A>.   For the
-#! definition of which graph in the orbit is the canonical representatives
+#! definition of which graph in the orbit is the canonical representative
 #! see the documentation of Nauty and Traces. The computation of
-#! the canonical representative is performed by the Nauty and Traces.
+#! the canonical representative is performed by Nauty and Traces.
 #!
 #! @BeginExampleSession
 #! gap> ng := NautyGraph( [ [1,3], [2,3], [2,5], [4,5], [5,1] ] );
@@ -303,15 +302,15 @@ DeclareAttribute( "CanonicalForm", IsNautyGraph );
 #! returns a permutation
 #! <A>perm</A> of the  vertices of <A>graph</A> which lies in the
 #! automorphism group of <A>graph</A>. If <A>perm</A> is
-#! applied to the canoncial representative of <A>graph</A> (see
+#! applied to the canonical representative of <A>graph</A> (see
 #! <A>CanonicalForm</A>), by mapping the vertices under <A>perm</A> and
-#! mapping the edges accordingly, the resulting graph is input <A>graph</A>.
+#! mapping the edges accordingly, the resulting graph is the input <A>graph</A>.
 #! The function <A>CanonicalLabelingInverse</A> returns the inverse
 #! permutation of <A>perm</A>.
 #! For the definition of the canonical representatives in the orbit of
 #! a graph under its automorphism group, see the documentation of
 #! Nauty and Traces. The computation of
-#! the canonical representative is performed by the Nauty and Traces.
+#! the canonical representative is performed by Nauty and Traces.
 #!
 #! @BeginExampleSession
 #! gap> ng := NautyGraph( [ [1,3], [2,3], [2,5], [4,5], [5,1] ] );
@@ -340,11 +339,11 @@ DeclareAttribute( "CanonicalLabelingInverse", IsNautyGraph );
 #! @Description
 #! Given two nauty (di)graphs <A>graph1</A> and <A>graph2</A> we say that
 #! <A>graph1</A> and <A>graph2</A> are isomorphic, if there is a bijection
-#! <M>\pi</M> from the vertices of  <A>graph1</A> and to the vertices
+#! <M>\pi</M> from the vertices of  <A>graph1</A> to the vertices
 #! of <A>graph2</A> such that,  <M>e=[i,j]</M> is an edge of
 #! of <A>graph1</A> if and only if <M>e^\pi=[i^\pi,j^\pi]</M> is an edge of
-#! of <A>graph2</A>. Such a bijection <M>\pi</M> is called a
-#! <A>graph isomorhism</A>. This function tests whether such a bijection 
+#! <A>graph2</A>. Such a bijection <M>\pi</M> is called a
+#! <A>graph isomorphism</A>. This function tests whether such a bijection 
 #! <M>\pi</M> exists. If so, it returns the permutation <M>\pi</M> and otherwise
 #! <K>fail</K>. If in addition the nauty (di)graphs <A>graph1</A> and
 #! <A>graph2</A> are both vertex coloured, then a bijection <M>\pi</M>
@@ -369,10 +368,10 @@ DeclareOperation( "IsomorphismGraphs", [ IsNautyGraph, IsNautyGraph ] );
 #! @Description
 #! Given two nauty (di)graphs <A>graph1</A> and <A>graph2</A> we say that
 #! <A>graph1</A> and <A>graph2</A> are isomorphic, if there is a bijection
-#! <M>\pi</M> from the vertices of  <A>graph1</A> and to the vertices
+#! <M>\pi</M> from the vertices of  <A>graph1</A> to the vertices
 #! of <A>graph2</A> such that,  <M>e=[i,j]</M> is an edge of
 #! of <A>graph1</A> if and only if <M>e^\pi=[i^\pi,j^\pi]</M> is an edge of
-#! of <A>graph2</A>. Such a bijection <M>\pi</M> is called a
+#! <A>graph2</A>. Such a bijection <M>\pi</M> is called a
 #! <B>graph isomorhism</B>.This function tests whether such a bijection 
 #! <M>\pi</M> exists. If so, it returns <K>true</K> and otherwise
 #! <K>false</K>. If in addition the nauty (di)graphs <A>graph1</A> and
